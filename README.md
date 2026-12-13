@@ -31,8 +31,26 @@
 Een dashboardkaart voor Home Assistant voor **LG-airco's**, in de stijl van de **LG ThinQ-app**:
 een compacte tegel voor je dashboard die een bedieningsscherm opent met dezelfde opbouw als de app.
 
-Werkt met de climate-entiteiten van de integratie [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors).
-Andere climate-entiteiten werken ook; de LG-specifieke extra's (Extra snel, slaaptimer, filter) worden dan verborgen.
+> [!IMPORTANT]
+> **Koppel je airco's met de integratie [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors)** (SmartThinQ LGE Sensors,
+> te vinden in de Marketplace). De kaart is voor die integratie gemaakt en werkt alleen daarmee volledig.
+>
+> Met de **officiële LG ThinQ-integratie** van Home Assistant werkt de kaart maar half: aan/uit, stand, temperatuur en
+> ventilator doen het, maar het blad **Luchtstroom blijft leeg**, omdat die integratie geen klepstanden doorgeeft
+> (alleen zwenken aan of uit). Ook Extra snel, de slaaptimer en de filterstand ontbreken dan.
+
+### Wat heb je nodig
+
+| | |
+|---|---|
+| Home Assistant | 2024.8 of nieuwer |
+| Integratie | [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors), met je LG-account gekoppeld |
+| Entiteit | de `climate`-entiteit die smartthinq_sensors per airco aanmaakt |
+
+Heb je nu de officiële LG ThinQ-integratie? Installeer smartthinq_sensors ernaast, log in met hetzelfde LG-account en
+kies op de kaart de climate-entiteit van smartthinq_sensors. Beide integraties kunnen naast elkaar bestaan.
+
+Een gewone thermostaat of elektrische kachel (zonder LG) werkt ook; de LG-specifieke onderdelen worden dan verborgen.
 
 ### Mogelijkheden
 
@@ -85,7 +103,7 @@ name: Woonkamer
 
 | Optie | Standaard | Omschrijving |
 |---|---|---|
-| `entity` | – | **Verplicht.** Climate-entiteit van de airco of kachel. |
+| `entity` | – | **Verplicht.** Climate-entiteit van de airco (van smartthinq_sensors) of van de kachel. |
 | `name` | vriendelijke naam | Naam op de tegel en het bedieningsscherm. |
 | `layout` | `tile` | `tile`: tegel die het bedieningsscherm opent. `full`: bedieningsscherm direct in de kaart. |
 | `unit` | `wall` | Afbeelding: `wall` (wandunit), `console` (consolemodel / lage wandunit), `cassette` (plafondcassette) of `heater` (elektrische kachel). |
@@ -134,8 +152,26 @@ unit: heater
 A Home Assistant dashboard card for **LG air conditioners**, styled like the **LG ThinQ app**:
 a compact tile for your dashboard that opens a full control screen with the same layout as the app.
 
-Works with the climate entities of the [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors) integration.
-Other climate entities work too; LG-specific extras (jet mode, sleep timer, filter) are simply hidden.
+> [!IMPORTANT]
+> **Connect your air conditioners with the [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors) integration** (SmartThinQ LGE Sensors,
+> available in the Marketplace). The card is built for that integration and only works fully with it.
+>
+> With the **official LG ThinQ integration** of Home Assistant the card only half works: power, mode, temperature and
+> fan are fine, but the **Airflow sheet stays empty**, because that integration does not pass on vane positions
+> (only swing on or off). Jet mode, the sleep timer and the filter life are missing too.
+
+### What you need
+
+| | |
+|---|---|
+| Home Assistant | 2024.8 or newer |
+| Integration | [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors), connected to your LG account |
+| Entity | the `climate` entity that smartthinq_sensors creates for each air conditioner |
+
+On the official LG ThinQ integration now? Install smartthinq_sensors next to it, sign in with the same LG account and
+pick the climate entity of smartthinq_sensors on the card. Both integrations can exist side by side.
+
+A plain thermostat or electric heater (not LG) works as well; the LG-specific parts are then hidden.
 
 ### Features
 
@@ -188,7 +224,7 @@ name: Living room
 
 | Option | Default | Description |
 |---|---|---|
-| `entity` | – | **Required.** Climate entity of the air conditioner or heater. |
+| `entity` | – | **Required.** Climate entity of the air conditioner (from smartthinq_sensors) or of the heater. |
 | `name` | friendly name | Name on the tile and control screen. |
 | `layout` | `tile` | `tile`: tile that opens the control screen. `full`: control screen inside the card. |
 | `unit` | `wall` | Picture: `wall` (wall unit), `console` (console / low wall unit), `cassette` (ceiling cassette) or `heater` (electric heater). |
