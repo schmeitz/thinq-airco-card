@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.6.1 — 2026-12-13
+
+A phone update, mainly for iPhone: the control screen stays clear of the notch and the airflow sheet reacts to every tap.
+
+### Fixed
+- **Back button behind the notch**: on phones with a notch or Dynamic Island the back and settings buttons were hidden under it. The control screen now keeps clear of the notch at the top and of the home indicator at the bottom.
+- **Airflow taps got lost**: the airflow sheet was rebuilt on every status update of the unit, so a tap on the arrows or the swing switch often did nothing, most of all on iPhone. The sheet now stays in place and only updates.
+- **Quick taps**: tapping a button twice in a row no longer triggers the double-tap zoom of the phone.
+
+### Improved
+- **Tap a ray**: in the airflow pictures you can tap a ray to set that position directly.
+- **Airflow sheet fits the screen**: both directions and the close button are visible without scrolling on a normal-size phone, and the arrow buttons are larger.
+- A light tick on the phone when you change the airflow (Home Assistant app).
+- **Marketplace**: the installation steps on the project page now follow the Home Assistant Marketplace, the successor of HACS.
+
+---
+
+**Nederlands** — Een update voor de telefoon, vooral voor iPhone: het bedieningsscherm blijft uit de buurt van de inkeping en het luchtstroomblad reageert op elke tik.
+
+- **Opgelost: terugknop achter de inkeping** — op telefoons met een inkeping of Dynamic Island zaten de terugknop en het tandwiel eronder verstopt. Het bedieningsscherm houdt nu ruimte vrij voor de inkeping boven en de balk onderaan.
+- **Opgelost: tikken op luchtstroom kwamen niet aan** — het luchtstroomblad werd bij elke statusmelding van de airco opnieuw opgebouwd, waardoor een tik op de pijlen of de zwenkschakelaar vaak niets deed, vooral op iPhone. Het blad blijft nu staan en wordt alleen bijgewerkt.
+- **Opgelost: snel tikken** — twee keer snel achter elkaar op een knop tikken zoomt het scherm niet meer in.
+- **Verbeterd: tik op een straal** — in de luchtstroomplaatjes kun je op een straal tikken om die stand direct te kiezen.
+- **Verbeterd: luchtstroomblad past op het scherm** — beide richtingen en de knop Sluiten zijn zonder scrollen zichtbaar op een telefoon van normale grootte, en de pijlknoppen zijn groter.
+- **Verbeterd** — een lichte tik van de telefoon als je de luchtstroom wijzigt (Home Assistant-app).
+- **Verbeterd: Marketplace** — de installatiestappen op de projectpagina volgen nu de Marketplace van Home Assistant, de opvolger van HACS.
+
 ## 1.6.0 — 2026-11-27
 
 A big update: a light look, three more languages, two new pictures, and the card now also fits a plain electric heater, so your whole climate dashboard looks alike.

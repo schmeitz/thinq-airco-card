@@ -6,12 +6,12 @@
 </p>
 <p align="center">
   <a href="https://github.com/schmeitz/thinq-airco-card/releases/latest"><img src="https://img.shields.io/github/v/release/schmeitz/thinq-airco-card?style=for-the-badge&color=5558ea" alt="Release"></a>
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Default-41BDF5?style=for-the-badge" alt="HACS default"></a>
+  <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant Marketplace"></a>
   <a href="https://github.com/schmeitz/thinq-airco-card/releases"><img src="https://img.shields.io/github/downloads/schmeitz/thinq-airco-card/total?style=for-the-badge&color=2fc3a6" alt="Downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/schmeitz/thinq-airco-card?style=for-the-badge&color=f6a02a" alt="License"></a>
 </p>
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=schmeitz&repository=thinq-airco-card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in HACS"></a>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=schmeitz&repository=thinq-airco-card"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open in the Home Assistant Marketplace"></a>
 </p>
 <p align="center"><a href="#nederlands">Nederlands</a> · <a href="#english">English</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
@@ -41,13 +41,15 @@ Andere climate-entiteiten werken ook; de LG-specifieke extra's (Extra snel, slaa
   - blad met de bedieningsmodus (Koelen, Ontvochtigen, Ventilator, Warmte, Auto)
   - doeltemperatuur met − / + en schuifbalk (wordt na een korte pauze verstuurd, zodat een paar tikken één opdracht worden)
   - ventilatorsnelheid met ‹ › of een blad met hoefijzer, − / + en Auto (zoals in de app)
-  - luchtstroom zoals in de app: Omhoog/Omlaag en Links/Rechts met afbeelding, pijlknoppen en zwenk-schakelaar
+  - luchtstroom zoals in de app: Omhoog/Omlaag en Links/Rechts met afbeelding, pijlknoppen en zwenk-schakelaar;
+    tik op een straal om die stand direct te kiezen
   - slaaptimer en Extra snel (Jet mode)
   - tabblad *Nuttige functies*: filter, stroomverbruik, energie, displayverlichting, wifi
 - Bijbehorende LG-entiteiten worden automatisch gevonden op hetzelfde apparaat
 - Vier stijlen: `lg` (donkere ThinQ-kleuren), `light` (lichte ThinQ-kleuren), `glass` (matglas), `theme` (volgt je Home Assistant-thema)
 - Nederlands, Engels, Duits, Frans en Spaans, volgens de taal van de Home Assistant-gebruiker
 - Luchtvochtigheid naast de kamertemperatuur, en desgewenst het actuele stroomverbruik op de tegel
+- Gemaakt voor de telefoon: het bedieningsscherm houdt rekening met de inkeping en de balk onderaan van je iPhone of Android-toestel
 - Afbeelding van een wandunit, consolemodel (lage wandunit) of plafondcassette
 - Ook voor een **gewone elektrische kachel** (bijvoorbeeld een stekker met een generieke thermostaat): kies de afbeelding
   `heater`. De kaart toont dan alleen aan/uit, temperatuur en eventuele voorkeuzes (eco, comfort), zodat al je
@@ -55,12 +57,16 @@ Andere climate-entiteiten werken ook; de LG-specifieke extra's (Extra snel, slaa
 
 ### Installeren
 
-**Via de Marktplaats (HACS)**
+**Via de Marketplace (aanbevolen)**
 
-1. Open in Home Assistant de **Marktplaats** (HACS).
-2. Zoek **ThinQ Airco Card**, installeer hem en ververs de browser.
+1. Ga in Home Assistant naar **Instellingen › Marketplace**, of gebruik de knop bovenaan deze pagina.
+2. Zoek **ThinQ Airco Card** en installeer de kaart.
+3. Ververs de browser of herstart de app.
 
 Nieuwe versies verschijnen daarna vanzelf als update in Home Assistant.
+
+Vereist Home Assistant 2024.8 of nieuwer. De Marketplace zit sinds Home Assistant 2026.11 standaard in Home Assistant;
+op een oudere versie vind je de kaart op dezelfde manier in de voorganger HACS.
 
 **Handmatig**
 
@@ -138,13 +144,15 @@ Other climate entities work too; LG-specific extras (jet mode, sleep timer, filt
   - operation mode sheet (Cool, Dry, Fan, Heat, Auto)
   - target temperature with − / + and slider (sent after a short pause, so several taps become one command)
   - fan speed with ‹ › or a sheet with horseshoe dial, − / + and Auto (like the app)
-  - airflow like the app: Up/Down and Left/Right with picture, arrow buttons and swing switch
+  - airflow like the app: Up/Down and Left/Right with picture, arrow buttons and swing switch;
+    tap a ray to pick that position directly
   - sleep timer and jet mode
   - *Useful features* tab: filter life, power, energy, display light, Wi-Fi
 - Related LG entities are found automatically on the same device
 - Four looks: `lg` (dark ThinQ colours), `light` (light ThinQ colours), `glass` (frosted glass), `theme` (follows your Home Assistant theme)
 - Dutch, English, German, French and Spanish, following the language of the Home Assistant user
 - Humidity next to the room temperature, and optionally the current power use on the tile
+- Made for the phone: the control screen keeps clear of the notch and the home indicator of your iPhone or Android phone
 - Wall unit, console (low wall unit) or ceiling cassette picture
 - Also for a **plain electric heater** (for example a smart plug with a generic thermostat): choose the `heater`
   picture. The card then shows only power, temperature and presets (eco, comfort), so all your climate cards look
@@ -152,12 +160,16 @@ Other climate entities work too; LG-specific extras (jet mode, sleep timer, filt
 
 ### Installation
 
-**Marketplace (HACS)**
+**Marketplace (recommended)**
 
-1. Open the **Marketplace** (HACS) in Home Assistant.
-2. Search for **ThinQ Airco Card**, install, and reload the browser.
+1. In Home Assistant, go to **Settings › Marketplace**, or use the button at the top of this page.
+2. Search for **ThinQ Airco Card** and install the card.
+3. Reload the browser or restart the app.
 
-New versions show up as an update in Home Assistant.
+New versions then show up as an update in Home Assistant.
+
+Requires Home Assistant 2024.8 or newer. The Marketplace is built into Home Assistant since 2026.11; on an older
+version you find the card the same way in its predecessor, HACS.
 
 **Manual**
 

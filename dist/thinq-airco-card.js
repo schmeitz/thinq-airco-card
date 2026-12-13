@@ -24,7 +24,7 @@
  *                                       entity overrides; found automatically on the same device.
  *                                       Set to false to hide a feature.
  */
-const LG_VERSION = '1.6.0';
+const LG_VERSION = '1.6.1';
 const LG_I18N = {
   nl: {
     'm.cool': 'Koelen', 'm.dry': 'Ontvochtigen', 'm.fan_only': 'Ventilator', 'm.heat': 'Warmte', 'm.heat_cool': 'Auto', 'm.auto': 'Auto', 'm.__on': 'Inschakelen…',
@@ -266,7 +266,12 @@ const lgRays = (cx, cy, angles, act, r1, r2, rd) => angles.map((deg, i) => {
   const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), on = act[i] ? ' on' : '';
   return `<line class="ray${on}" x1="${(cx + c * r1).toFixed(1)}" y1="${(cy + s * r1).toFixed(1)}" x2="${(cx + c * r2).toFixed(1)}" y2="${(cy + s * r2).toFixed(1)}"/>`
     + `<circle class="dot${on}" cx="${(cx + c * rd).toFixed(1)}" cy="${(cy + s * rd).toFixed(1)}" r="3"/>`;
-}).join('');
+}).join('')
+  // wide invisible lines on top: tap a ray to pick that position directly
+  + angles.map((deg, i) => {
+    const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+    return `<line class="hit" data-i="${i}" x1="${(cx + c * (r1 + 8)).toFixed(1)}" y1="${(cy + s * (r1 + 8)).toFixed(1)}" x2="${(cx + c * (rd + 4)).toFixed(1)}" y2="${(cy + s * (rd + 4)).toFixed(1)}"/>`;
+  }).join('');
 // zijaanzicht: airco tegen de muur rechts, 6 stralen van bijna horizontaal naar bijna verticaal
 const lgVPic = (act) => `<svg class="flowpic" viewBox="0 0 160 132"><path class="frame" d="M28 24 H116 Q122 24 122 30 V34 Q122 38 126 38 H130 Q134 38 134 42 V124"/>`
   + `${lgRays(112, 42, [170, 156, 142, 128, 114, 100], act, 13, 74, 84)}</svg>`;
@@ -421,6 +426,11 @@ function lgUnitSvg(kind, size) {
 
 const LG_PANEL_CSS = `
 :host { display:block; color:#fff; font-family: var(--ha-font-family-body, Roboto, "Segoe UI", sans-serif); -webkit-tap-highlight-color: transparent; --acc:#8a8ef9; --acc2:#5558ea; --card:#2c2d31; --sub:#b4b5bc; --teal:#38c6bf; --flow: transparent; }
+/* phones with a notch / Dynamic Island and a home indicator: keep controls out of those areas.
+   Home Assistant passes the insets as --safe-area-inset-*, older versions only through env(). */
+:host { --lg-sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); --lg-sab: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)); }
+/* no double-tap zoom on controls: on iOS that swallows every second quick tap */
+button, label, input, .opt, .row.click, .chip, .flowpic { touch-action: manipulation; }
 dialog { color: inherit; font: inherit; outline: none; }
 dialog:focus, dialog:focus-visible, [tabindex="-1"]:focus { outline: none; }
 button:focus:not(:focus-visible) { outline: none; }
@@ -594,6 +604,10 @@ dialog.bsheet::backdrop { background: rgba(0,0,0,.55); }
 .flowbtns { display:flex; gap: 14px; flex: none; }
 .flowbtns.v { flex-direction: column; }
 .flowbtns .round:disabled { opacity: .35; cursor: default; }
+.flowbtns .round { width: 56px; height: 56px; }
+.flowbtns .round ha-icon { --mdc-icon-size: 30px; }
+.flowpic .hit { stroke: transparent; stroke-width: 17; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+.bs { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .flowrow { display:flex; align-items:center; justify-content:space-between; gap: 12px; border-top: 1px solid #45464d; margin-top: 14px; min-height: 62px; font-size: 18px; }
 .closebtn { display:block; width:100%; margin-top: 18px; background:#2e2f34; color:#a9abf8; border:none; border-radius: 16px; padding: 16px; font: inherit; font-size: 18px; cursor:pointer; }
 /* ventilator-blad (ThinQ-stijl) */
@@ -628,6 +642,18 @@ dialog.bsheet::backdrop { background: rgba(0,0,0,.55); }
   .flowcard { padding: 12px 14px 4px; }
   .flowrow { font-size: 16px; }
   .flowbtns { gap: 10px; }
+}
+/* full-screen on a phone: header below the notch, tabs and sheet above the home indicator */
+@media (max-width: 619.98px) {
+  :host([dialog]) header { padding-top: calc(14px + var(--lg-sat)); }
+  :host([dialog]) .tabs { bottom: calc(16px + var(--lg-sab)); }
+  :host([dialog]) .content { padding-bottom: calc(100px + var(--lg-sab)); }
+  /* the sheet may grow to just below the notch, so the airflow sheet fits without scrolling */
+  .bs { padding-bottom: calc(22px + var(--lg-sab)); max-height: calc(100% - var(--lg-sat) - 12px); }
+  .bs-backdrop { min-height: calc(var(--lg-sat) + 12px); }
+  .sec-h { margin: 14px 4px 8px; }
+  .flowrow { min-height: 56px; margin-top: 10px; }
+  .closebtn { margin-top: 14px; padding: 14px; }
 }
 :host([bg=glass]) .flowcard, :host([bg=glass]) .closebtn { background: rgba(255,255,255,0.07); }
 :host([bg=theme]) .flowcard, :host([bg=theme]) .closebtn { background: var(--secondary-background-color, rgba(127,127,127,.15)); }
@@ -1022,7 +1048,13 @@ class LgAircoPanel extends HTMLElement {
     this._call('climate', 'set_fan_mode', { entity_id: this._config.entity, fan_mode: list[i] }, 'fan');
     this._update();
   }
+  // light tick in the Home Assistant app on a phone
+  _haptic() {
+    try { (this.origin || this).dispatchEvent(new CustomEvent('haptic', { detail: 'light', bubbles: true, composed: true })); } catch (e) { /* no haptics */ }
+  }
   _setSwing(kind, v) {
+    if (v === null || v === undefined) return;
+    this._haptic();
     if (kind === 'v') {
       this._setPending('swing', v);
       this._call('climate', 'set_swing_mode', { entity_id: this._config.entity, swing_mode: v }, 'swing');
@@ -1079,48 +1111,80 @@ class LgAircoPanel extends HTMLElement {
 
   /* Luchtstroom-blad zoals in de ThinQ-app: Omhoog/Omlaag (zijaanzicht, 6 stralen) en
      Links/Rechts (vooraanzicht, 5 stralen), elk met pijlknoppen en een zwenk-schakelaar. */
-  _renderAirSheet(a) {
-    const $ = this.$;
-    $.bstitle.textContent = lgT('airflow');
+  _airState(a) {
     const vs = this._val('swing', a.swing_mode), hs = this._val('hswing', a.swing_horizontal_mode);
     const vList = LG_V_ORDER.filter((v) => (a.swing_modes || []).includes(v));
     const hList = LG_H_ORDER.filter((v) => (a.swing_horizontal_modes || []).includes(v));
     const vFix = LG_V_ORDER.includes(vs) ? vs : this._lastV;
     const hFix = LG_H_ORDER.includes(hs) ? hs : this._lastH;
-    const vAct = LG_V_ORDER.map((v) => vs === 'Swing' || v === vFix);
-    const hAct = LG_H_ORDER.map((v, i) => hs === 'Swing' || v === hFix
-      || (hs === 'LeftHalf' && i <= 2) || (hs === 'RightHalf' && i >= 2));
-    const vCur = vList.indexOf(vFix), hCur = hList.indexOf(hFix);
-    let html = '';
-    if (vList.length || (a.swing_modes || []).includes('Swing')) {
-      html += `<div class="sec-h">${lgT('v_head')}</div><div class="flowcard">
-        <div class="flowtop">${lgVPic(vAct)}<div class="flowbtns v">
-          <button class="round" data-a="vup" ${vList.length && vCur === 0 && vs !== 'Swing' ? 'disabled' : ''}><ha-icon icon="mdi:chevron-up"></ha-icon></button>
-          <button class="round" data-a="vdown" ${vList.length && vCur === vList.length - 1 && vs !== 'Swing' ? 'disabled' : ''}><ha-icon icon="mdi:chevron-down"></ha-icon></button></div></div>
-        <div class="flowrow"><span>${lgT('v_swing')}</span><label class="tgl"><input type="checkbox" data-a="vswing" ${vs === 'Swing' ? 'checked' : ''}><span></span></label></div></div>`;
-    }
-    if (hList.length || (a.swing_horizontal_modes || []).includes('Swing')) {
-      html += `<div class="sec-h">${lgT('h_head')}</div><div class="flowcard">
-        <div class="flowtop">${lgHPic(hAct)}<div class="flowbtns">
-          <button class="round" data-a="hleft" ${hList.length && hCur === 0 && hs !== 'Swing' ? 'disabled' : ''}><ha-icon icon="mdi:chevron-left"></ha-icon></button>
-          <button class="round" data-a="hright" ${hList.length && hCur === hList.length - 1 && hs !== 'Swing' ? 'disabled' : ''}><ha-icon icon="mdi:chevron-right"></ha-icon></button></div></div>
-        <div class="flowrow"><span>${lgT('h_swing')}</span><label class="tgl"><input type="checkbox" data-a="hswing" ${hs === 'Swing' ? 'checked' : ''}><span></span></label></div></div>`;
-    }
-    html += `<button class="closebtn">${lgT('close')}</button>`;
-    $.bsbody.innerHTML = html;
-    const step = (list, cur, dir) => {
-      if (!list.length) return null;
-      const base = cur >= 0 ? cur : Math.floor((list.length - 1) / 2) + (dir < 0 ? 1 : 0);
-      return list[Math.min(list.length - 1, Math.max(0, base + dir))];
+    return {
+      vs, hs, vList, hList, vFix, hFix, vCur: vList.indexOf(vFix), hCur: hList.indexOf(hFix),
+      hasV: vList.length > 0 || (a.swing_modes || []).includes('Swing'),
+      hasH: hList.length > 0 || (a.swing_horizontal_modes || []).includes('Swing'),
     };
-    const on = (sel, ev, fn) => { const el = $.bsbody.querySelector(sel); if (el) el.addEventListener(ev, fn); };
-    on('[data-a="vup"]', 'click', () => this._setSwing('v', step(vList, vCur, -1)));
-    on('[data-a="vdown"]', 'click', () => this._setSwing('v', step(vList, vCur, 1)));
-    on('[data-a="hleft"]', 'click', () => this._setSwing('h', step(hList, hCur, -1)));
-    on('[data-a="hright"]', 'click', () => this._setSwing('h', step(hList, hCur, 1)));
-    on('[data-a="vswing"]', 'change', (e) => this._setSwing('v', e.target.checked ? 'Swing' : (this._lastV && vList.includes(this._lastV) ? this._lastV : 'Off')));
-    on('[data-a="hswing"]', 'change', (e) => this._setSwing('h', e.target.checked ? 'Swing' : (this._lastH && hList.includes(this._lastH) ? this._lastH : 'Off')));
-    on('.closebtn', 'click', () => this._closeSheet());
+  }
+  /* The sheet is built once and then only updated in place. Rebuilding it on every state change
+     replaced the button under the finger, and on iOS that tap was then lost. */
+  _renderAirSheet(a) {
+    const $ = this.$, st = this._airState(a);
+    const struct = [st.vList.join(), st.hList.join(), st.hasV, st.hasH].join('|');
+    if (this._airStruct !== struct) {
+      this._airStruct = struct;
+      $.bstitle.textContent = lgT('airflow');
+      const none = [];
+      let html = '';
+      if (st.hasV) {
+        html += `<div class="sec-h">${lgT('v_head')}</div><div class="flowcard" data-k="v">
+          <div class="flowtop">${lgVPic(none)}<div class="flowbtns v">
+            <button class="round" data-a="vup" aria-label="${lgT('v_head')} -"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
+            <button class="round" data-a="vdown" aria-label="${lgT('v_head')} +"><ha-icon icon="mdi:chevron-down"></ha-icon></button></div></div>
+          <div class="flowrow"><span>${lgT('v_swing')}</span><label class="tgl"><input type="checkbox" data-a="vswing"><span></span></label></div></div>`;
+      }
+      if (st.hasH) {
+        html += `<div class="sec-h">${lgT('h_head')}</div><div class="flowcard" data-k="h">
+          <div class="flowtop">${lgHPic(none)}<div class="flowbtns">
+            <button class="round" data-a="hleft" aria-label="${lgT('h_head')} -"><ha-icon icon="mdi:chevron-left"></ha-icon></button>
+            <button class="round" data-a="hright" aria-label="${lgT('h_head')} +"><ha-icon icon="mdi:chevron-right"></ha-icon></button></div></div>
+          <div class="flowrow"><span>${lgT('h_swing')}</span><label class="tgl"><input type="checkbox" data-a="hswing"><span></span></label></div></div>`;
+      }
+      html += `<button class="closebtn">${lgT('close')}</button>`;
+      $.bsbody.innerHTML = html;
+      const now = () => { const s = this._st(); return s ? this._airState(s.attributes) : st; };
+      const step = (list, cur, dir) => {
+        if (!list.length) return null;
+        const base = cur >= 0 ? cur : Math.floor((list.length - 1) / 2) + (dir < 0 ? 1 : 0);
+        return list[Math.min(list.length - 1, Math.max(0, base + dir))];
+      };
+      const on = (sel, ev, fn) => { const el = $.bsbody.querySelector(sel); if (el) el.addEventListener(ev, fn); };
+      on('[data-a="vup"]', 'click', () => { const n = now(); this._setSwing('v', step(n.vList, n.vCur, -1)); });
+      on('[data-a="vdown"]', 'click', () => { const n = now(); this._setSwing('v', step(n.vList, n.vCur, 1)); });
+      on('[data-a="hleft"]', 'click', () => { const n = now(); this._setSwing('h', step(n.hList, n.hCur, -1)); });
+      on('[data-a="hright"]', 'click', () => { const n = now(); this._setSwing('h', step(n.hList, n.hCur, 1)); });
+      on('[data-a="vswing"]', 'change', (e) => { const n = now(); this._setSwing('v', e.target.checked ? 'Swing' : (this._lastV && n.vList.includes(this._lastV) ? this._lastV : 'Off')); });
+      on('[data-a="hswing"]', 'change', (e) => { const n = now(); this._setSwing('h', e.target.checked ? 'Swing' : (this._lastH && n.hList.includes(this._lastH) ? this._lastH : 'Off')); });
+      // tap a ray in the picture to choose that position
+      const pick = (k, order) => on(`.flowcard[data-k="${k}"] .flowpic`, 'click', (e) => {
+        const hit = e.target.closest && e.target.closest('.hit'); if (!hit) return;
+        const v = order[Number(hit.dataset.i)], n = now();
+        if ((k === 'v' ? n.vList : n.hList).includes(v)) this._setSwing(k, v);
+      });
+      pick('v', LG_V_ORDER); pick('h', LG_H_ORDER);
+      on('.closebtn', 'click', () => this._closeSheet());
+    }
+    const vAct = LG_V_ORDER.map((v) => st.vs === 'Swing' || v === st.vFix);
+    const hAct = LG_H_ORDER.map((v, i) => st.hs === 'Swing' || v === st.hFix
+      || (st.hs === 'LeftHalf' && i <= 2) || (st.hs === 'RightHalf' && i >= 2));
+    const paint = (k, act, list, cur, swing) => {
+      const card = $.bsbody.querySelector(`.flowcard[data-k="${k}"]`); if (!card) return;
+      card.querySelectorAll('.ray').forEach((el, i) => el.classList.toggle('on', !!act[i]));
+      card.querySelectorAll('.dot').forEach((el, i) => el.classList.toggle('on', !!act[i]));
+      const btn = card.querySelectorAll('.flowbtns .round');
+      if (btn[0]) btn[0].disabled = !!(list.length && cur === 0 && !swing);
+      if (btn[1]) btn[1].disabled = !!(list.length && cur === list.length - 1 && !swing);
+      const chk = card.querySelector('input[type=checkbox]'); if (chk && chk.checked !== swing) chk.checked = swing;
+    };
+    paint('v', vAct, st.vList, st.vCur, st.vs === 'Swing');
+    paint('h', hAct, st.hList, st.hCur, st.hs === 'Swing');
   }
 
   /* Ventilatorsnelheid-blad zoals in de ThinQ-app: hoefijzer met kleurverloop, sleepbaar bolletje,
@@ -1203,7 +1267,7 @@ class LgAircoPanel extends HTMLElement {
 
   /* onderblad */
   _openSheet(kind) {
-    this._sheet = kind; this._sheetSig = null;
+    this._sheet = kind; this._sheetSig = null; this._airStruct = null;
     this._renderSheet();
     const d = this.$.bsheet;
     try { if (!d.open) d.showModal(); } catch (e) { d.setAttribute('open', ''); }
@@ -1226,6 +1290,7 @@ class LgAircoPanel extends HTMLElement {
       this._val('preset', a.preset_mode), (a.preset_modes || []).join()].join('|');
     if (sig === this._sheetSig) return;
     this._sheetSig = sig;
+    if (kind !== 'air') this._airStruct = null;
     if (kind === 'mode') {
       $.bstitle.textContent = lgT('mode_title');
       const cur = this._mode(s);
