@@ -1,11 +1,13 @@
 ﻿# Release a new version of ThinQ Airco Card.
 # Usage:  .\release.ps1 1.5.2 "First change; second change"
 # Sets the version in dist/thinq-airco-card.js, adds the changes to CHANGELOG.md, commits, tags and pushes.
-# GitHub Actions then creates the release; the Home Assistant marketplace (HACS) offers it as an update.
+# GitHub Actions then creates the release; the Home Assistant Marketplace offers it as an update.
 #
 # Release notes are what users read in the Home Assistant update dialog. For anything more than a small fix,
-# write the section "## X.Y.Z - date" in CHANGELOG.md by hand first (intro line, New / Improved / Fixed,
-# English first, Dutch below) and run:  .\release.ps1 1.6.0 -Title "console unit and electric heater"
+# write the section "## X.Y.Z - date" in CHANGELOG.md by hand first: Dutch first, starting with the line
+# "*For English, see below.*" (intro line, Nieuw / Verbeterd / Opgelost), then a '---' line and the same in
+# English ("**English** - intro", New / Improved / Fixed). Then run:
+#   .\release.ps1 1.6.0 -Title "console unit and electric heater"
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
   [string]$Changes,
@@ -34,9 +36,9 @@ if ($items) {
   $cl = $cl -replace '^# Changelog\s*\n', "# Changelog`n`n$entry"
   [IO.File]::WriteAllText((Resolve-Path 'CHANGELOG.md'), $cl, $utf8)
 } else {
-  # hand-written section: the commit body is its English bullet list (everything above the '---' line)
+  # hand-written section: the commit body is its English bullet list (everything below the '---' line)
   $sec = [regex]::Match($cl, "(?ms)^## $([regex]::Escape($Version)) [^\n]*\n(.*?)(?=^## |\z)").Groups[1].Value
-  $list = (($sec -split '(?m)^---\s*$')[0] -split "`r?`n" | Where-Object { $_ -match '^- ' }) -join "`n"
+  $list = (($sec -split '(?m)^---\s*$')[-1] -split "`r?`n" | Where-Object { $_ -match '^- ' }) -join "`n"
 }
 
 # git writes progress to stderr; that is not an error, so check the exit code instead.

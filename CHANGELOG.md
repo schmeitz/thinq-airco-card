@@ -2,7 +2,26 @@
 
 ## 1.6.1 — 2026-12-13
 
-A phone update, mainly for iPhone: the control screen stays clear of the notch and the airflow sheet reacts to every tap.
+*For English, see below.*
+
+Een update voor de telefoon, vooral voor iPhone: het bedieningsscherm blijft uit de buurt van de inkeping en het luchtstroomblad reageert op elke tik.
+
+> **Goed om te weten: deze kaart heeft de integratie [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors) nodig.** Met de officiële LG ThinQ-integratie van Home Assistant blijft het blad Luchtstroom leeg, omdat die integratie geen klepstanden doorgeeft. Installeer smartthinq_sensors (dat kan naast de officiële) en kies op de kaart de climate-entiteit daarvan.
+
+### Opgelost
+- **Terugknop achter de inkeping**: op telefoons met een inkeping of Dynamic Island zaten de terugknop en het tandwiel eronder verstopt. Het bedieningsscherm houdt nu ruimte vrij voor de inkeping boven en de balk onderaan.
+- **Tikken op luchtstroom kwamen niet aan**: het luchtstroomblad werd bij elke statusmelding van de airco opnieuw opgebouwd, waardoor een tik op de pijlen of de zwenkschakelaar vaak niets deed, vooral op iPhone. Het blad blijft nu staan en wordt alleen bijgewerkt.
+- **Snel tikken**: twee keer snel achter elkaar op een knop tikken zoomt het scherm niet meer in.
+
+### Verbeterd
+- **Tik op een straal**: in de luchtstroomplaatjes kun je op een straal tikken om die stand direct te kiezen.
+- **Luchtstroomblad past op het scherm**: beide richtingen en de knop Sluiten zijn zonder scrollen zichtbaar op een telefoon van normale grootte, en de pijlknoppen zijn groter.
+- Een lichte tik van de telefoon als je de luchtstroom wijzigt (Home Assistant-app).
+- **Marketplace**: de installatiestappen op de projectpagina volgen nu de Marketplace van Home Assistant, de opvolger van HACS.
+
+---
+
+**English** — A phone update, mainly for iPhone: the control screen stays clear of the notch and the airflow sheet reacts to every tap.
 
 > **Good to know: this card needs the [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors) integration.** With the official LG ThinQ integration of Home Assistant the Airflow sheet stays empty, because that integration does not pass on vane positions. Install smartthinq_sensors (it can run next to the official one) and pick its climate entity on the card.
 
@@ -16,20 +35,6 @@ A phone update, mainly for iPhone: the control screen stays clear of the notch a
 - **Airflow sheet fits the screen**: both directions and the close button are visible without scrolling on a normal-size phone, and the arrow buttons are larger.
 - A light tick on the phone when you change the airflow (Home Assistant app).
 - **Marketplace**: the installation steps on the project page now follow the Home Assistant Marketplace, the successor of HACS.
-
----
-
-**Nederlands** — Een update voor de telefoon, vooral voor iPhone: het bedieningsscherm blijft uit de buurt van de inkeping en het luchtstroomblad reageert op elke tik.
-
-> **Goed om te weten: deze kaart heeft de integratie [smartthinq_sensors](https://github.com/ollo69/ha-smartthinq-sensors) nodig.** Met de officiële LG ThinQ-integratie van Home Assistant blijft het blad Luchtstroom leeg, omdat die integratie geen klepstanden doorgeeft. Installeer smartthinq_sensors (dat kan naast de officiële) en kies op de kaart de climate-entiteit daarvan.
-
-- **Opgelost: terugknop achter de inkeping** — op telefoons met een inkeping of Dynamic Island zaten de terugknop en het tandwiel eronder verstopt. Het bedieningsscherm houdt nu ruimte vrij voor de inkeping boven en de balk onderaan.
-- **Opgelost: tikken op luchtstroom kwamen niet aan** — het luchtstroomblad werd bij elke statusmelding van de airco opnieuw opgebouwd, waardoor een tik op de pijlen of de zwenkschakelaar vaak niets deed, vooral op iPhone. Het blad blijft nu staan en wordt alleen bijgewerkt.
-- **Opgelost: snel tikken** — twee keer snel achter elkaar op een knop tikken zoomt het scherm niet meer in.
-- **Verbeterd: tik op een straal** — in de luchtstroomplaatjes kun je op een straal tikken om die stand direct te kiezen.
-- **Verbeterd: luchtstroomblad past op het scherm** — beide richtingen en de knop Sluiten zijn zonder scrollen zichtbaar op een telefoon van normale grootte, en de pijlknoppen zijn groter.
-- **Verbeterd** — een lichte tik van de telefoon als je de luchtstroom wijzigt (Home Assistant-app).
-- **Verbeterd: Marketplace** — de installatiestappen op de projectpagina volgen nu de Marketplace van Home Assistant, de opvolger van HACS.
 
 ## 1.6.0 — 2026-11-27
 
